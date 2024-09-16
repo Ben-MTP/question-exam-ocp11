@@ -13,9 +13,10 @@ public class Q7IceCream {
     public static void main(String[] args) {
         Flavors STRAWBERRY = null;
         switch (STRAWBERRY) {
-            case Flavors.VANILLA: System.out.print("v");
-            case Flavors.CHOCOLATE: System.out.print("c");
-            case Flavors.STRAWBERRY: System.out.print("s");
+            // Flavors.CHOCOLATE
+            case VANILLA: System.out.print("v");
+            case CHOCOLATE: System.out.print("c");
+            case STRAWBERRY: System.out.print("s");
                 break;
             default: System.out.println("missing flavor"); }
     }
