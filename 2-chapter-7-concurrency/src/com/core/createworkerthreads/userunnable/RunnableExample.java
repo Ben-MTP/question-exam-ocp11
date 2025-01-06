@@ -1,4 +1,4 @@
-package com.core.createworkerthreads;
+package com.core.createworkerthreads.userunnable;
 
 import java.time.LocalDateTime;
 
@@ -10,6 +10,8 @@ import java.time.LocalDateTime;
  */
 public class RunnableExample {
     public static void main(String[] args) {
+
+        // B1: Khởi tạo Runnable
         Runnable myRunnable = new Runnable() {
             @Override
             public void run() {
@@ -25,7 +27,10 @@ public class RunnableExample {
             }
         };
 
+        // B2: Khởi tạo thread từ Runnable đó:
         Thread myThread = new Thread(myRunnable);
+
+        // B3: Start thread:
         myThread.start();
     }
 }
