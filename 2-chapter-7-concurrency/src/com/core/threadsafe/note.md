@@ -1,0 +1,1 @@
+Mục đích sử dụng của Thread-Safe giúp đảm bảo sự toàn vẹn dữ liệu khi nó bị truy cập bởi nhiều thread khác nhau.
