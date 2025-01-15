@@ -1,0 +1,173 @@
+### Chapter 20: NIO.2 (I/O Fundamentals and NIO.2)
+
+NIO.2 là một cải tiến trong Java 7 giúp xử lý các thao tác với file và thư mục một cách hiệu quả hơn so với API cổ điển (`java.io`). Trong chương này, bạn sẽ học cách sử dụng `Path`, `Files`, và tích hợp Stream API để làm việc với hệ thống tệp.
+
+---
+
+### 1. **`Path` Interface**
+`Path` là đại diện cho đường dẫn đến file hoặc thư mục trong NIO.2. Nó thay thế cho lớp `File` cũ với nhiều tính năng tiện lợi hơn.
+
+#### **Tạo đối tượng Path**
+Sử dụng lớp `Paths` để tạo một đối tượng `Path`.
+```java
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+public class PathExample {
+    public static void main(String[] args) {
+        // Tạo đối tượng Path
+        Path path = Paths.get("C:/Users/User/Documents/file.txt");
+
+        // Các thông tin cơ bản
+        System.out.println("Path: " + path);
+        System.out.println("File name: " + path.getFileName());
+        System.out.println("Parent: " + path.getParent());
+        System.out.println("Root: " + path.getRoot());
+    }
+}
+```
+
+#### **Quan trọng cần lưu ý:**
+- `Paths.get()` có thể tạo đường dẫn tương đối hoặc tuyệt đối.
+- Các thao tác như nối (`resolve`), lấy phần tử (`getName`), hoặc chuẩn hóa đường dẫn (`normalize`) rất hữu ích:
+```java
+Path basePath = Paths.get("/home/user");
+Path fullPath = basePath.resolve("documents/file.txt");
+System.out.println("Full path: " + fullPath.normalize());
+```
+
+---
+
+### 2. **`Files` Class**
+Lớp `Files` chứa các phương thức tĩnh để thao tác với file và thư mục.
+
+#### **Kiểm tra sự tồn tại của file hoặc thư mục**
+```java
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+public class FilesExample {
+    public static void main(String[] args) throws Exception {
+        Path filePath = Paths.get("example.txt");
+
+        if (Files.exists(filePath)) {
+            System.out.println("File exists!");
+        } else {
+            System.out.println("File does not exist.");
+        }
+    }
+}
+```
+
+#### **Copy, Move, và Delete**
+```java
+Path source = Paths.get("source.txt");
+Path destination = Paths.get("destination.txt");
+
+// Copy file
+Files.copy(source, destination);
+
+// Move file
+Files.move(source, destination);
+
+// Delete file
+Files.delete(destination);
+```
+
+#### **Lưu ý:**
+- `Files.copy()` không ghi đè file đích nếu đã tồn tại, trừ khi truyền thêm `StandardCopyOption.REPLACE_EXISTING`.
+- Khi di chuyển hoặc xóa thư mục, cần đảm bảo thư mục không rỗng.
+
+#### **Tạo file hoặc thư mục**
+```java
+Path newFile = Paths.get("newFile.txt");
+Files.createFile(newFile);
+
+Path newDir = Paths.get("newDir");
+Files.createDirectory(newDir);
+```
+
+---
+
+### 3. **Stream API with Files**
+
+#### **Đọc tất cả các dòng từ file**
+`Files.lines()` trả về một `Stream<String>` để xử lý từng dòng trong file:
+```java
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
+
+public class StreamExample {
+    public static void main(String[] args) throws Exception {
+        Path path = Path.of("example.txt");
+
+        try (Stream<String> lines = Files.lines(path)) {
+            lines.forEach(System.out::println);
+        }
+    }
+}
+```
+
+#### **Liệt kê file trong thư mục**
+Sử dụng `Files.list()` hoặc `Files.walk()`:
+```java
+Path directory = Paths.get("C:/Users/User/Documents");
+
+// List files and directories (1 level)
+try (Stream<Path> files = Files.list(directory)) {
+    files.forEach(System.out::println);
+}
+
+// Walk file tree (all levels)
+try (Stream<Path> paths = Files.walk(directory)) {
+    paths.forEach(System.out::println);
+}
+```
+
+#### **Tìm kiếm file**
+```java
+import java.nio.file.*;
+import java.util.stream.Stream;
+
+public class SearchExample {
+    public static void main(String[] args) throws Exception {
+        Path startDir = Paths.get("/home/user");
+
+        try (Stream<Path> stream = Files.find(
+                startDir,
+                Integer.MAX_VALUE, // Depth
+                (path, attr) -> path.toString().endsWith(".txt"))) {
+
+            stream.forEach(System.out::println);
+        }
+    }
+}
+```
+
+---
+
+### Các lưu ý quan trọng khi học chương này:
+1. **Hiểu rõ `Path` và `Files`:**
+   - `Path` dùng để đại diện đường dẫn, các phương thức như `resolve`, `relativize`, `normalize` giúp xử lý linh hoạt.
+   - `Files` cung cấp cách tương tác với hệ thống tệp, đặc biệt là các phương thức kiểm tra, đọc, ghi, di chuyển.
+
+2. **Streams với Files:**
+   - Stream API rất mạnh mẽ khi làm việc với tập dữ liệu lớn hoặc cần xử lý file phức tạp.
+   - Luôn đóng `Stream` để tránh rò rỉ tài nguyên (`try-with-resources`).
+
+3. **Xử lý ngoại lệ:**
+   - Phải xử lý các ngoại lệ như `IOException`, `NoSuchFileException` và `DirectoryNotEmptyException`.
+
+4. **Hiệu suất:**
+   - NIO.2 được thiết kế để cải thiện hiệu suất, đặc biệt trong các thao tác lớn với thư mục và file.
+
+---
+
+### Bài tập minh họa:
+1. **Viết chương trình sao chép toàn bộ file trong thư mục.**
+2. **Tìm kiếm tất cả file `.java` trong cây thư mục.**
+3. **Đếm số dòng trong file sử dụng `Files.lines()`.**
+
+Học chương này sẽ giúp bạn thành thạo làm việc với hệ thống tệp trong Java, một kỹ năng quan trọng cho bất kỳ lập trình viên nào!
