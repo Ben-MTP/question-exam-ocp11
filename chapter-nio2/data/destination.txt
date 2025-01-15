@@ -1,0 +1,11 @@
+Path source = Paths.get("source.txt");
+Path destination = Paths.get("destination.txt");
+
+// Copy file
+Files.copy(source, destination);
+
+// Move file
+Files.move(source, destination);
+
+// Delete file
+Files.delete(destination);
