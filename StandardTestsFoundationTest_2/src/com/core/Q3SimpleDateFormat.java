@@ -12,7 +12,18 @@ import java.util.Locale;
  */
 public class Q3SimpleDateFormat {
     public static void main(String[] args) {
-        SimpleDateFormat sdf = new SimpleDateFormat("MMMM", Locale.US);
+
+        /** Print short name of the month **/
+        SimpleDateFormat sdf = new SimpleDateFormat("M*", Locale.US);
+
+        /** Print number of the month with pre-fix 0 | 02...12 **/
+//        SimpleDateFormat sdf = new SimpleDateFormat("MM", Locale.US);
+
+        /** Print short number of the month **/
+//        SimpleDateFormat sdf = new SimpleDateFormat("M", Locale.US);
+
+        /** Full name of the month **/
+//        SimpleDateFormat sdf = new SimpleDateFormat("MMMM", Locale.US);
 //        SimpleDateFormat sdf = new SimpleDateFormat("MM", Locale.US);
 //        SimpleDateFormat sdf = new SimpleDateFormat("M*", Locale.US);
 //        SimpleDateFormat sdf = new SimpleDateFormat("mmm", Locale.US);
