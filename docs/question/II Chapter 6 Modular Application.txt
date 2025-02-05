@@ -1,0 +1,115 @@
+1. Which of the following pairs make up a service?
+A. Consumer and service locator
+B. Consumer and service provider interface
+C. Service locator and service provider
+D. Service locator and service provider interface
+E. Service provider and service provider interface
+
+2. A(n)____________________ module is on the classpath while a(n)____________________ module is on the module path. (Choose all that apply.)
+A. automatic, named
+B. automatic, unnamed
+C. named, automatic
+D. named, unnamed
+E. unnamed, automatic
+F. unnamed, named
+G. None of the above
+
+3. An automatic module name is generated if one is not supplied. Which of the following JAR filename and generated automatic module name pairs are correct? (Choose all that apply.)
+A. emily-1.0.0.jar and emily
+B. emily-1.0.0-SNAPSHOT.jar and emily
+C. emily_the_cat-1.0.0.jar and emily_the_cat
+D. emily_the_cat-1.0.0.jar and emily-the-cat
+E. emily.$.jar and emily
+F. emily.$.jar and emily.
+G. emily.$.jar and emily..
+
+4. Which of the following statements are true? (Choose all that apply.)
+A. Modules with cyclic dependencies will not compile.
+B. Packages with a cyclic dependency will not compile.
+C. A cyclic dependency always involves exactly two modules.
+D. A cyclic dependency always involves three or more modules.
+E. A cyclic dependency always involves at least two requires statements.
+F. An unnamed module can be involved in a cyclic dependency with an automatic module
+
+5. Which module is available to your named module without needing a requires directive?
+A. java.all
+B. java.base
+C. java.default
+D. java.lang
+E. None of the above
+
+6. Suppose you are creating a service provider that contains the following class. Which line of code needs to be in your module-info.java?
+
+package dragon;
+import magic.*;
+public class Dragon implements Magic {
+	public String getPower() {
+		return "breathe fire";
+	}
+}
+A. provides dragon.Dragon by magic.Magic;
+B. provides dragon.Dragon using magic.Magic;
+C. provides dragon.Dragon with magic.Magic;
+D. provides magic.Magic by dragon.Dragon;
+E. provides magic.Magic using dragon.Dragon;
+F. provides magic.Magic with dragon.Dragon;
+
+
+7. Which of the following modules is provided by the JDK? (Choose all that apply.)
+A. java.base;
+B. java.desktop;
+C. java.logging;
+D. java.util;
+E. jdk.base;
+F. jdk.compiler;
+G. jdk.xerces;
+
+8. Which of the following compiles and is equivalent to this loop?
+List<Unicorn> all = new ArrayList<>();
+for (Unicorn current : ServiceLoader.load(Unicorn.class))
+all.add(current);
+
+A.
+List<Unicorn> all = ServiceLoader.load(Unicorn.class)
+.getStream()
+.collect(Collectors.toList());
+
+B.
+List<Unicorn> all = ServiceLoader.load(Unicorn.class)
+.stream()
+.collect(Collectors.toList());
+
+C.
+List<Unicorn> all = ServiceLoader.load(Unicorn.class)
+.getStream()
+.map(Provider::get)
+.collect(Collectors.toList());
+
+D.List<Unicorn> all = ServiceLoader.load(Unicorn.class)
+.stream()
+.map(Provider::get)
+.collect(Collectors.toList());
+
+E. None of the above
+
+
+9. Which command can you run to determine whether you have any code in your JAR file that depends on unsupported internal APIs and suggests an alternative?
+A. jdeps -internal-jdk
+B. jdeps --internaljdk
+C. jdeps --internal-jdk
+D. jdeps -s
+E. jdeps -unsupported
+F. jdeps –unsupportedapi
+G. jdeps –unsupported-api
+H. None of the above
+
+
+12. Which of the following modules contains the java.util package? (Choose all that apply.)
+A. java.all;
+B. java.base;
+C. java.main;
+D. java.util;
+E. None of the above
+
+other thread-related method: Object.wait, Object.notify, Thread.join()
+
