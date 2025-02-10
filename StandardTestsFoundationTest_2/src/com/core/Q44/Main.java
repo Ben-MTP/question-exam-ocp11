@@ -16,7 +16,6 @@ public class Main {
         Schedule[] schedules = obj.getAnnotationsByType(Schedule.class);
 
         System.out.println("Size of Annotation: " + schedules.length);
-
         for(Schedule schedule : schedules) {
             System.out.println("Day: " + schedule.day());
         }
