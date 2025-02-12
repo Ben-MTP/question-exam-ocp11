@@ -31,6 +31,8 @@ public class TransientExample {
 
             // Print Data:
             System.out.println("username: " + user.getUsername());
+
+            // null tại vì password được đánh dấu là transient, nên khi đọc lại file, giá trị của nó không được phục hồi
             System.out.println("password: " + user.getPassword());
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
