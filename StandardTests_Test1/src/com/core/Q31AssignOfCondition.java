@@ -26,5 +26,11 @@ public class Q31AssignOfCondition {
         int a1 = 10;
         int a2 = 20;
         System.out.println(a2 + (a1 = 20));
+
+        int a3 = 20;
+        int a4 = 20;
+        if ((a4 = a3 + 1) != a3) {
+            System.out.println("current a4: " + a4 + " - current a3: " + a3);
+        }
     }
 }
