@@ -1,36 +1,28 @@
 Giải thích câu hỏi, phân tích, chọn đán án và giải thích chi tiết từng đáp án sau: 
 
-Which of the following code fragments correctly executes the blog(String data) method of a blogging service that implements api.Blogger interface assuming that you already have a reference to the loader for this service?
-Assume that data refers to the data that needs to be blogged.
-Select 2 option(s):
-try{
-    Iterator<Blogger> bi = loader.iterator();
-    while(bi.hasNext()){
-        Blogger b = bi.next();
-        b.blog(data);
-    }
-}catch(ServiceConfigurationError e){ }
+What will the following class print when compiled and run?
 
-try{
-    Iterator<Blogger> bi = loader.services();
-    while(bi.hasNext()){
-        Blogger b = bi.next();
-        b.blog(data);
-    }
-}catch(ServiceConfigurationError e){ }
-
-for(Blogger b : loader.services()){
-     b.blog(data);
+class Holder{
+   int value = 1;
+   Holder link;
+   public Holder(int val){ this.value = val; }
+   public static void main(String[] args){
+	final var a = new Holder(5);
+	var b = new Holder(10);
+	a.link = b;
+	b.link = setIt(a, b);
+	System.out.println(a.link.value+" "+b.link.value);
+   }
+   
+   public static Holder setIt(final Holder x, final Holder y){
+       x.link = y.link;
+       return x;
+   }
+   
 }
-
-try{
-    Blogger b = loader.getService();
-    b.blog(data);
-}catch(ServiceConfigurationError e){ }
-
-loader.blog(data);
-
-for (Blogger b : loader){
-    b.blog("Hello from textbook");
-}
-
+Select 1 option(s):
+It will not compile because 'a' is final.
+It will not compile because method setIt() cannot change x.link.
+It will print 5, 10.
+It will print 10, 10.
+It will throw an exception when run.
