@@ -1,28 +1,32 @@
-Giải thích câu hỏi, phân tích, chọn đán án và giải thích chi tiết từng đáp án sau: 
+Dịch nội dung câu hỏi, giải thích, phân tích câu hỏi, chọn đán án và giải thích chi tiết về lý do chọn trên từng đáp án sau: 
 
-What will the following class print when compiled and run?
+Given the following interface definition, which definitions are valid?
 
-class Holder{
-   int value = 1;
-   Holder link;
-   public Holder(int val){ this.value = val; }
-   public static void main(String[] args){
-	final var a = new Holder(5);
-	var b = new Holder(10);
-	a.link = b;
-	b.link = setIt(a, b);
-	System.out.println(a.link.value+" "+b.link.value);
-   }
-   
-   public static Holder setIt(final Holder x, final Holder y){
-       x.link = y.link;
-       return x;
-   }
-   
+interface I1{
+   void setValue(String s);
+   String getValue();
 }
-Select 1 option(s):
-It will not compile because 'a' is final.
-It will not compile because method setIt() cannot change x.link.
-It will print 5, 10.
-It will print 10, 10.
-It will throw an exception when run.
+Select all correct options:
+class A extends I1{
+   String s;
+   @Override
+   void setValue(String val) { s = val; }
+   String getValue() { return s; }
+}
+
+interface I2 extends I1{
+   void analyse();
+}
+
+abstract class B implements I1{
+   @Override
+   int getValue(int i) { return 0; }
+}
+
+interface I3 implements I1{
+   void perform_work();
+}
+
+abstract class B implements I1{
+   int getValue(int i) { return 0; }
+}
