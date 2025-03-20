@@ -1,32 +1,18 @@
 Dịch nội dung câu hỏi, giải thích, phân tích câu hỏi, chọn đán án và giải thích chi tiết về lý do chọn trên từng đáp án sau: 
 
-Given the following interface definition, which definitions are valid?
+A programmer is using the following class for wrapping objects and passing it around to multiple threads. Which of the given statements regarding this class are correct?
 
-interface I1{
-   void setValue(String s);
-   String getValue();
+public class DataObjectWrapper
+{
+   private final Object obj;
+
+   public DataObjectWrapper(Object pObj){ obj = pObj; }
+
+   public Object getObject() { return obj; }
 }
 Select all correct options:
-class A extends I1{
-   String s;
-   @Override
-   void setValue(String val) { s = val; }
-   String getValue() { return s; }
-}
-
-interface I2 extends I1{
-   void analyse();
-}
-
-abstract class B implements I1{
-   @Override
-   int getValue(int i) { return 0; }
-}
-
-interface I3 implements I1{
-   void perform_work();
-}
-
-abstract class B implements I1{
-   int getValue(int i) { return 0; }
-}
+Objects of this class are thread safe but the objects wrapped by this class are not thread safe.
+Objects of this class are thread safe but you cannot say anything about the objects wrapped by this class.
+Objects of this class are not thread safe.
+Objects of this class as well as the objects wrapped by this class are thread safe.
+None of these.
