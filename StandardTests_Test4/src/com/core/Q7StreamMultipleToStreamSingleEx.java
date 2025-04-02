@@ -8,6 +8,9 @@ import java.util.List;
  * @created 18/3/2025
  * @project StandardTests_Test4
  * @description: Chuyển đổi từ một Stream phức tạp thành một Stream đơn (phẳng)
+ * Phân biệt giữa Map và FlatMap trong sử dụng với Stream.
+ * + map(): để chuyển giữa một Optional của Object này sang Object khác
+ * + flatMap(): để giúp chuyển Optional lồng bên trong một Optional khác sang một cấu trúc phẳng.
  */
 public class Q7StreamMultipleToStreamSingleEx {
     public static void main(String[] args) {
