@@ -11,7 +11,7 @@ import java.nio.file.Paths;
  */
 public class Q14PathGetNameSubPathEx {
 
-    static Path p1 = Paths.get("a\\b\\c");
+    static Path p1 = Paths.get("c:\\a\\b\\c");
 
     public static String getValue() {
         String x = p1.getName(1).toString();

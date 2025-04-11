@@ -1,0 +1,69 @@
+/home/mbbank/manhkm/custom-log/custom-app.log {
+    daily
+    rotate 7
+    compress
+    missingok
+    notifempty
+    create 0644 root root
+}
+
+#!/bin/bash
+
+LOGFILE="/home/mbbank/manhkm/custom-log/custom-app.log"
+echo "$(date '+%Y-%m-%d %H:%M:%S') - Hello from custom script!" >> "$LOGFILE"
+
+
+•	Networking cơ bản: ip, ss, netstat, nmap, iptables, firewalld
+•	SSH & cấu hình key-based login
+•	Cronjob và quản lý tác vụ định kỳ
+•	Bash scripting: biến, hàm, điều kiện, vòng lặp
+•	Cài đặt và cấu hình các dịch vụ: Nginx, Apache, PostgreSQL, Redis
+
+
+ssh-copy-id manhkm@10.36.209.102
+
+cat ~/.ssh/id_rsa.pub | ssh manhkm@10.36.209.102 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+
+Giai đoạn 3: Làm chủ container và CI/CD (4–5 tuần)
+
+Mục tiêu: Xây dựng hạ tầng DevOps hiện đại
+🔹 Học:
+•	Docker:
+	o	Image, container, volume, network
+	o	Viết Dockerfile, multi-stage build
+•	Docker Compose
+•	Git & Git workflows
+•	CI/CD pipelines:
+	o	Jenkins, GitLab CI hoặc GitHub Actions
+	o	Trigger build/test/deploy khi push code
+🔹 Thực hành:
+•	Container hóa ứng dụng web đơn giản (NodeJS/PHP)
+•	Viết pipeline CI tự động build và deploy lên staging server
+
+---------------------------------------------------
+☁️ Giai đoạn 4: Hạ tầng và cloud (4–6 tuần)
+
+•	Infrastructure as Code (IaC):
+	o	Ansible: cấu hình server tự động
+	o	Terraform: tạo server trên cloud
+•	Cloud Platform:
+	o	AWS: EC2, S3, IAM, CloudWatch, RDS
+	o	GCP hoặc Azure
+•	Monitoring/logging:
+	o	Prometheus + Grafana
+	o	ELK Stack (Elasticsearch, Logstash, Kibana)
+	o	Alertmanager
+
+---------------------------------------------------
+
+📦 Giai đoạn 5: Kubernetes (nâng cao – 6 tuần trở lên)
+Mục tiêu: Làm chủ orchestration – xu hướng của DevOps hiện đại
+🔹 Học:
+•	Kiến trúc Kubernetes (K8s)
+•	Pod, Deployment, Service, ConfigMap, Secret
+•	Helm chart
+•	Triển khai ứng dụng thật lên K8s cluster (có thể dùng minikube hoặc k3s/kind)
+🔹 Thực hành:
+•	Container hóa 1 app, đẩy lên Docker Hub
+•	Triển khai và scale app bằng K8s + Helm
+

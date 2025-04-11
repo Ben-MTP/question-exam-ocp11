@@ -7,7 +7,7 @@ package com.core.Q4;
  * @description:
  */
 public interface Q4Bungalow extends Q4House {
-    public default String getAddress() {
+    default String getAddress() {
         return "101 Smart Str";
     }
 }

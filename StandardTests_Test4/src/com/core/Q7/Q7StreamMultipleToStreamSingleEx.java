@@ -1,4 +1,4 @@
-package com.core;
+package com.core.Q7;
 
 import java.util.Arrays;
 import java.util.List;
