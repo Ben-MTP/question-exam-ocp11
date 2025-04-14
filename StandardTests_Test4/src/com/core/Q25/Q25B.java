@@ -18,4 +18,8 @@ public class Q25B extends Q25A {
     void printB() {
         System.out.println(i + " ");
     }
+
+    void print() {
+        System.out.println(i + " ");
+    }
 }

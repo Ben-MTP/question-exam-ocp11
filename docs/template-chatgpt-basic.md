@@ -1,20 +1,16 @@
 Giải thích, phân tích câu hỏi, chọn đán án và giải thích chi tiết về lý do chọn trên từng đáp án sau: 
 
-What will be the output?
+Consider the following code:
 
-        var ca = new char[]{'a', 'b', 'c', 'd'};
-        var i = 0;
-        for(var c : ca){
-            switch(c){
-                case 'a' : i++;
-                case 'b' : ++i;
-                case 'c'|'d' : i++;
-            }
-        }
-        System.out.println("i = "+i);
-Select all correct options:
-Compilation failure
-i = 5
-i = 6
-i = 7
+static void doElements(List l) {
+    l.add("string"); //1
+   System.out.println(l.get(0)); //2
+}
+Select 1 option(s):
+Line //1 will cause the compile to generate "unchecked or unsafe" warning, which can be removed using@SuppressWarnings("unchecked")
+Line //2 will cause the compile to generate "unchecked or unsafe" warning, which can be removed using @SuppressWarnings("unsafe")
+Both the lines //1 and //2 will cause the compile to generate "unchecked or unsafe" warning, which can be removed using @SuppressWarnings()
+Neither of the lines //1 and //2 will cause the compile to generate "unchecked or unsafe" warning.
+
+
 
