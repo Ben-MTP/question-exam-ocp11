@@ -1,16 +1,19 @@
 Giải thích, phân tích câu hỏi, chọn đán án và giải thích chi tiết về lý do chọn trên từng đáp án sau: 
 
-Consider the following code:
+Given:
 
-static void doElements(List l) {
-    l.add("string"); //1
-   System.out.println(l.get(0)); //2
+Path p  = Paths.get("c:\\temp\\out");
+try{
+    var b = Files.deleteIfExists(p);
+    System.out.println(b);
+}catch(Exception e){
+    e.printStackTrace();
 }
+
+Identify correct statements.
 Select 1 option(s):
-Line //1 will cause the compile to generate "unchecked or unsafe" warning, which can be removed using@SuppressWarnings("unchecked")
-Line //2 will cause the compile to generate "unchecked or unsafe" warning, which can be removed using @SuppressWarnings("unsafe")
-Both the lines //1 and //2 will cause the compile to generate "unchecked or unsafe" warning, which can be removed using @SuppressWarnings()
-Neither of the lines //1 and //2 will cause the compile to generate "unchecked or unsafe" warning.
-
-
-
+It will print "c:\temp\out" if the file referred to by p is not deleted for any reason.
+It will print an exception stack trace if p refers to a directory instead of a file.
+It will print an exception stack trace if p refers to an empty file or a non-empty directory.
+It will print an exception stack trace the file referred to by p cannot be deleted due to lack of appropriate file permissions.
+It will print true if p refers to an empty directory.
