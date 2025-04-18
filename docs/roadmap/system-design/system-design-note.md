@@ -53,3 +53,33 @@ https://github.com/mlkmhd/devops-diagrams
 https://systemdesignarc.wordpress.com/2023/10/01/tong-quan-ve-kien-truc-phan-mem-software-architecture/
 
 
+Giá xe VF5: 529.000.000
+Trả trước chỉ từ 30%: Khách hàng tại Thái Bình chỉ cần thanh toán 30% giá trị xe, phần còn lại có thể vay ngân hàng với lãi suất ưu đãi chỉ từ 5%/năm.
+Thời hạn vay 5 năm.
+
+biên độ lãi suất.
+
+Loại hình tính lãi:
+Trả góp đều hàng tháng
+
+Trả góp theo dư nợ giảm dần:
+
+Công thức tính:
+Gốc cố định, lãi giảm dần
+
+
+Nếu vay 2,5 tỷ đồng.
+Trả góp trong 25 năm.
+3 năm đầu lãi suất cố định 5.5%
+Những năm còn lại, lãi suất giao động 7.8% đến 9%.
+Thì hàng tháng sẽ phải đóng gốc + lãi như nào? Cân đối chi tiết với người thu nhập dư hàng tháng 32 triệu có ổn không?
+
+Khái niệm thả nổi: Phụ thuộc vào từng năm và con số của ngân hàng quy định.
+
+Lợi nhuận ròng > lãi vay
+
+Vay kinh doanh: < 10%/năm là hợp lý, tốt nhất từ 7% đến 9%
+Vay tiêu dùng (mua nhà, ô tô): < 11% năm là dễ chấp nhận.
+Vay tín chấp cá nhân: Khoảng 12% đến 18% năm
+Vay ưu đãi từ ngân hàng lớn: 5% - 7% trong 6-12 tháng đầu.
+
