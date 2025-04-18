@@ -1,19 +1,33 @@
 Giải thích, phân tích câu hỏi, chọn đán án và giải thích chi tiết về lý do chọn trên từng đáp án sau: 
 
-Given:
+What will be the output of the following program:
 
-Path p  = Paths.get("c:\\temp\\out");
-try{
-    var b = Files.deleteIfExists(p);
-    System.out.println(b);
-}catch(Exception e){
-    e.printStackTrace();
+public class TestClass{
+   public static void main(String args[]){
+      try{
+         m1();
+      }catch(IndexOutOfBoundsException e){
+         System.out.println("1");
+         throw new NullPointerException();
+      }catch(NullPointerException e){
+         System.out.println("2");
+         return;
+      }catch (Exception e) {
+         System.out.println("3");
+      }finally{
+         System.out.println("4");
+      }
+      System.out.println("END");
+   }
+
+   static void m1(){
+      System.out.println("m1 Starts");
+      throw new IndexOutOfBoundsException( "Big Bang " );
+   }
 }
-
-Identify correct statements.
-Select 1 option(s):
-It will print "c:\temp\out" if the file referred to by p is not deleted for any reason.
-It will print an exception stack trace if p refers to a directory instead of a file.
-It will print an exception stack trace if p refers to an empty file or a non-empty directory.
-It will print an exception stack trace the file referred to by p cannot be deleted due to lack of appropriate file permissions.
-It will print true if p refers to an empty directory.
+Select 3 option(s):
+The program will print m1 Starts.
+The program will print m1 Starts, 1 and 4, in that order.
+The program will print m1 Starts, 1 and 2, in that order.
+The program will print m1 Starts, 1, 2 and 4 in that order.
+END will not be printed.
