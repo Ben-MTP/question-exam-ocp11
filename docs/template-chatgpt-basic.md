@@ -1,33 +1,23 @@
 Giải thích, phân tích câu hỏi, chọn đán án và giải thích chi tiết về lý do chọn trên từng đáp án sau: 
 
-What will be the output of the following program:
+Given:
+public class Shape {
 
-public class TestClass{
-   public static void main(String args[]){
-      try{
-         m1();
-      }catch(IndexOutOfBoundsException e){
-         System.out.println("1");
-         throw new NullPointerException();
-      }catch(NullPointerException e){
-         System.out.println("2");
-         return;
-      }catch (Exception e) {
-         System.out.println("3");
-      }finally{
-         System.out.println("4");
-      }
-      System.out.println("END");
-   }
+   Point[] vertices;
 
-   static void m1(){
-      System.out.println("m1 Starts");
-      throw new IndexOutOfBoundsException( "Big Bang " );
-   }
+   public Shape(Point[] verts){  this.vertices = verts; }
+
+   public Point[] getVertices(){ return vertices; }   
+
+   public void setVertices(Point[] vertices){ this.vertices = vertices; }
 }
+
+Which actions implement Java SE security guidelines?
 Select 3 option(s):
-The program will print m1 Starts.
-The program will print m1 Starts, 1 and 4, in that order.
-The program will print m1 Starts, 1 and 2, in that order.
-The program will print m1 Starts, 1, 2 and 4 in that order.
-END will not be printed.
+Change getVertices to _getVertices.
+Make get and set Vertices methods synchronized.
+Make the vertices field volatile.
+Change getVertices to return vertices.clone().
+Change setVertices to this.vertices = vertices.clone();.
+Make vertices field private.
+Make vertices field private and final.
