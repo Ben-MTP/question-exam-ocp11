@@ -1,23 +1,16 @@
-Giải thích, phân tích câu hỏi, chọn đán án và giải thích chi tiết về lý do chọn trên từng đáp án sau: 
+Giải thích, phân tích câu hỏi, chọn đán án và giải thích chi tiết về lý do chọn trên từng đáp án sau. Từ đó đưa ra tips để nhớ dạng câu hỏi này khi làm bài thi OCP Java 11
 
-Given:
-public class Shape {
+Given the following contents of module-info.java,
 
-   Point[] vertices;
-
-   public Shape(Point[] verts){  this.vertices = verts; }
-
-   public Point[] getVertices(){ return vertices; }   
-
-   public void setVertices(Point[] vertices){ this.vertices = vertices; }
+module enthu.finance{
+  exports com.enthu.Reports;
+  requires enthu.utils;
 }
 
-Which actions implement Java SE security guidelines?
-Select 3 option(s):
-Change getVertices to _getVertices.
-Make get and set Vertices methods synchronized.
-Make the vertices field volatile.
-Change getVertices to return vertices.clone().
-Change setVertices to this.vertices = vertices.clone();.
-Make vertices field private.
-Make vertices field private and final.
+Select correct statements.
+Select 1 option(s):
+Module name is finance.
+com.enthu.Reports is the name of the class that this module exports.
+This module depends on enthu.utils package.
+This file must be present in enthu.finance directory if the source code is to be compiled using the --module-source-path option.
+Other modules that depend on this module will be able to access com.enthu.Reports package as well as enthu.utils package.
