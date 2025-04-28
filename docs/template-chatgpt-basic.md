@@ -1,16 +1,18 @@
 Giải thích, phân tích câu hỏi, chọn đán án và giải thích chi tiết về lý do chọn trên từng đáp án sau. Từ đó đưa ra tips để nhớ dạng câu hỏi này khi làm bài thi OCP Java 11
 
-Given the following contents of module-info.java,
+What will be the contents of d at the end of the following code?
 
-module enthu.finance{
-  exports com.enthu.Reports;
-  requires enthu.utils;
-}
-
-Select correct statements.
+        Deque<Integer> d = new ArrayDeque<>();
+        d.push(1);
+        d.offerLast(2);
+        d.push(3);
+        d.peekFirst();
+        d.removeLast();
+        d.pop();
+        System.out.println(d);
 Select 1 option(s):
-Module name is finance.
-com.enthu.Reports is the name of the class that this module exports.
-This module depends on enthu.utils package.
-This file must be present in enthu.finance directory if the source code is to be compiled using the --module-source-path option.
-Other modules that depend on this module will be able to access com.enthu.Reports package as well as enthu.utils package.
+1
+2
+3
+Exception at run time.
+It will not compile.
