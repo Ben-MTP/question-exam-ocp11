@@ -2,18 +2,16 @@ Giải thích, phân tích câu hỏi, chọn đán án và giải thích chi ti
 
 Given:
 
-List<String> strList = Arrays.asList("a", "aa", "aaa");
-Function<String, Integer> f = x->x.length();
-Consumer<Integer> c = x->System.out.print("Len:"+x+" ");
-Predicate<String> p = x->"".equals(x);
-strList.forEach(  *INSERT CODE HERE*  );
+        char a = 'a', b = 98; //1
+        int a1 = a; //2
+        int b1 = (int) b; //3
+        System.out.println((char)a1+(char)b1); //4
 
-
-What can be inserted in the code above?
-Select 1 option(s):
-f
-c
-p
-c and p
-All of the above.
-None of the above.
+What is the output?
+Select all correct options:
+Compilation error at //1
+Compilation error at //2
+Compilation error at //3
+Compilation error at //4
+ab
+195

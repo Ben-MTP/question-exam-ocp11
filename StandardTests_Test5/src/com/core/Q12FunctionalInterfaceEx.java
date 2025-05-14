@@ -23,8 +23,8 @@ public class Q12FunctionalInterfaceEx {
 
     private static String executeMethod2(String name, String val) {
         Function<Locale, String> f = name::toUpperCase;
-//        val = f.apply(Locale.ENGLISH);
-        val = f.apply();
+        val = f.apply(Locale.ENGLISH);
+//        val = f.apply();
         return val;
     }
 
