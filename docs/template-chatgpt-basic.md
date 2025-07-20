@@ -1,17 +1,14 @@
 Giải thích, phân tích câu hỏi, chọn đán án và giải thích chi tiết về lý do chọn trên từng đáp án sau. Từ đó đưa ra tips để nhớ dạng câu hỏi này khi làm bài thi OCP Java 11
 
-Given:
-
-        char a = 'a', b = 98; //1
-        int a1 = a; //2
-        int b1 = (int) b; //3
-        System.out.println((char)a1+(char)b1); //4
-
-What is the output?
+What should be the return type of the following method?
+public RETURNTYPE methodX( byte by){
+    var d = 10.0;
+    return (long) by/d*3;
+}
 Select all correct options:
-Compilation error at //1
-Compilation error at //2
-Compilation error at //3
-Compilation error at //4
-ab
-195
+int
+long
+double
+float
+byte
+
